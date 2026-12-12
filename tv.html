@@ -142,6 +142,19 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
 
       .final{text-align:center;padding:3rem 0 4rem;}
       .final h2{font-size:2rem;margin-bottom:1.25rem;}
+
+      /* Soft email capture for visitors not ready to create an account yet */
+      .capture{max-width:520px;margin:0 auto;}
+      .cap-row{display:flex;gap:0.6rem;flex-wrap:wrap;justify-content:center;margin-top:0.75rem;}
+      .cap-row input[type=email]{flex:1 1 260px;min-width:0;padding:1rem 1.1rem;border-radius:12px;
+            border:1px solid rgba(255,255,255,0.14);background:var(--bg-card);color:var(--text-main);
+            font-family:var(--font-body);font-size:1rem;}
+      .cap-row input[type=email]::placeholder{color:#6b6b77;}
+      .cap-row input[type=email]:focus{outline:none;border-color:var(--accent-blue);box-shadow:0 0 0 3px rgba(51,204,255,0.18);}
+      .cta-sm{padding:1rem 1.5rem;font-size:1rem;box-shadow:0 8px 24px rgba(255,51,102,0.35);cursor:pointer;border:none;}
+      .cap-ok{color:#4ade80;font-weight:700;text-align:center;margin-top:0.75rem;font-family:var(--font-heading);font-size:1.05rem;}
+      .hp{position:absolute;left:-5000px;height:0;width:0;overflow:hidden;}
+
       @media(max-width:680px){
         .hero h1{font-size:2.1rem;}
         .steps{grid-template-columns:1fr;}
@@ -186,7 +199,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
           <span class="free">Build it FREE</span>
           <span class="lil">then</span>
           <span class="amt">air it for $99</span>
-          <span class="lil">— 2,000 commercials · ~5¢ a view</span>
+          <span class="lil">— 2,500 commercials · ~4¢ a view</span>
         </div>
 
         <div class="proof">
@@ -211,7 +224,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
         <h2>Would you pay a nickel to reach the right household?</h2>
         <p class="lede">Reaching a targeted home on the biggest screen in the house costs about a nickel — a fraction of a single postcard. And unlike a postcard, it's sight, sound and motion they can't throw away.</p>
         <div class="nickel">
-          <div class="coin you"><div class="big">~5¢</div><div class="cap">One CTV view<br>(full-screen, non-skippable)</div></div>
+          <div class="coin you"><div class="big">~4¢</div><div class="cap">One CTV view<br>(full-screen, non-skippable)</div></div>
           <div class="coin them"><div class="big">75¢–$1</div><div class="cap">One postcard<br>(printed, mailed, tossed)</div></div>
         </div>
       </div>
@@ -224,7 +237,7 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
         <div class="steps">
           <div class="step"><div class="n">1</div><h3>Paste a listing</h3><p>Drop any Zillow / Realtor.com link. We pull the photos and write the script + voice-over.</p><div class="price free">Free</div></div>
           <div class="step"><div class="n">2</div><h3>We build your ad</h3><p>A 30-second TV commercial with your headshot, logo and phone — plus a 9:16 cut for Reels.</p><div class="price free">Free</div></div>
-          <div class="step"><div class="n">3</div><h3>Air it on TV</h3><p>Targeted to your farm, down to the neighborhood. 2,000 commercials, ~5¢ a view.</p><div class="price">$99</div></div>
+          <div class="step"><div class="n">3</div><h3>Air it on TV</h3><p>Targeted to your farm, down to the neighborhood. 2,500 commercials, ~4¢ a view.</p><div class="price">$99</div></div>
         </div>
       </div>
     </section>
@@ -248,10 +261,29 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
       <div class="wrap">
         <h2>Questions</h2>
         <div class="faq">
-          <div class="qa"><h4>Do I have to pay just to try it?</h4><p>No. Building your first ad is free — no credit card. You only pay when you're ready to put it on TV, starting at $99 for 2,000 commercials.</p></div>
+          <div class="qa"><h4>Do I have to pay just to try it?</h4><p>No. Building your first ad is free — no credit card. You only pay when you're ready to put it on TV, starting at $99 for 2,500 commercials.</p></div>
           <div class="qa"><h4>Can I run it on Facebook &amp; Instagram too?</h4><p>Yes. Every ad ships in a 9:16 Reel format you can post to your own social accounts at no extra cost.</p></div>
           <div class="qa"><h4>How is it targeted?</h4><p>You pick the geography — the exact ZIPs and neighborhoods you want to own. Your commercial shows up on the TVs in those homes.</p></div>
         </div>
+      </div>
+    </section>
+
+    <!-- SOFT EMAIL CAPTURE — for visitors not ready to create an account -->
+    <section class="blk" id="see-sample">
+      <div class="wrap">
+        <h2>Not ready to build it yet?</h2>
+        <p class="lede">Leave your email and we'll send you a real sample commercial — no account needed. We'll include a link to build your own, free, whenever you're ready.</p>
+        <form name="tv-interest" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/tv-thanks" class="capture" id="tvInterest">
+          <input type="hidden" name="form-name" value="tv-interest">
+          <input type="hidden" name="source" value="/tv">
+          <p class="hp" aria-hidden="true"><label>Leave this blank: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+          <div class="cap-row">
+            <input type="email" name="email" required placeholder="you@yourbrokerage.com" aria-label="Your email address" autocomplete="email">
+            <button type="submit" class="cta cta-sm">Send me a sample →</button>
+          </div>
+          <span class="cta-note">One sample, no spam. Unsubscribe anytime.</span>
+          <p class="cap-ok" id="capOk" hidden>✓ Got it — we'll be in touch shortly. Check your inbox.</p>
+        </form>
       </div>
     </section>
 
@@ -263,5 +295,35 @@ var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n
         <span class="cta-note">No credit card. About 3 minutes.</span>
       </div>
     </section>
+
+    <!-- Email capture: AJAX submit to Netlify Forms with inline success + no-JS fallback -->
+    <script>
+      (function () {
+        var form = document.getElementById('tvInterest');
+        if (!form) return;
+        var ok = document.getElementById('capOk');
+        form.addEventListener('submit', function (e) {
+          var hp = form.querySelector('[name="bot-field"]');
+          if (hp && hp.value) { e.preventDefault(); return; } // bot — drop silently
+          e.preventDefault();
+          var body = new URLSearchParams(new FormData(form)).toString();
+          fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body
+          }).then(function () {
+            var row = form.querySelector('.cap-row'); if (row) row.style.display = 'none';
+            var note = form.querySelector('.cta-note'); if (note) note.style.display = 'none';
+            if (ok) ok.hidden = false;
+            // Fire conversion signal to the pixels already on the page
+            try { if (window.fbq) fbq('track', 'Lead'); } catch (_) {}
+            try { if (window.gtag) gtag('event', 'generate_lead', { method: 'tv-email-capture' }); } catch (_) {}
+            try { if (window.ttq) ttq.track('SubmitForm'); } catch (_) {}
+          }).catch(function () {
+            form.submit(); // network/JS issue → native Netlify submit → /tv-thanks
+          });
+        });
+      })();
+    </script>
 </body>
 </html>
